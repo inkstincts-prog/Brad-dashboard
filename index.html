@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Comfort Keepers Memphis — May 2026 Marketing Performance</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#060913; color:#e6ecf5;
+    font-family: -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+    background-image:
+      radial-gradient(1000px 500px at 10% -10%, rgba(59,130,246,.18), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(168,85,247,.18), transparent 60%),
+      radial-gradient(700px 400px at 50% 100%, rgba(16,185,129,.12), transparent 60%);
+  }
+  .card { background:rgba(18,26,43,.85); border:1px solid #1f2a44; border-radius:18px;
+    backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 30px 60px -30px rgba(0,0,0,.6); }
+  .kpi { background:linear-gradient(135deg, rgba(30,58,138,.45), rgba(15,23,42,.9));
+    border:1px solid #253457; border-radius:18px; padding:18px; }
+  .kpi .num { font-size: 30px; font-weight:700; letter-spacing:-.02em; }
+  .kpi .label { font-size:11px; color:#93a4c2; text-transform:uppercase; letter-spacing:.08em; }
+  .kpi .sub { font-size:12px; color:#93a4c2; margin-top:4px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:600;
+    background:#0f1a33; border:1px solid #2a3a60; color:#cbd5e1; }
+  .pill-good { background:#0f3a2a; border-color:#14532d; color:#86efac; }
+  .pill-warn { background:#3b2a0e; border-color:#7c2d12; color:#fbbf24; }
+  .pill-bad { background:#3b1414; border-color:#7c2d12; color:#fca5a5; }
+  .section-h { display:flex; align-items:center; gap:12px; margin: 36px 0 16px; }
+  .section-h .n { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:white;
+    font-weight:700; font-size:15px; background:linear-gradient(135deg,#3b82f6,#8b5cf6); box-shadow:0 10px 25px -10px rgba(59,130,246,.6); }
+  .section-h h2 { margin:0; font-size: 22px; font-weight:700; letter-spacing:-.01em; }
+  .section-h .tag { margin-left:auto; color:#93a4c2; font-size:12px; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+  .chip-ppc { background:#1d2f5c; color:#93c5fd; }
+  .chip-seo { background:#0f3a2a; color:#86efac; }
+  .chip-recruit { background:#3b2742; color:#f0abfc; }
+  .chip-service { background:#0f3a2a; color:#86efac; }
+  table.t { width:100%; font-size:13px; border-collapse:collapse; }
+  table.t th, table.t td { padding:10px 12px; border-bottom:1px solid #1f2a44; text-align:left; }
+  table.t th { background:#0f1a33; font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#93a4c2; position:sticky; top:0; }
+  .divider { height:1px; background:#1f2a44; margin: 10px 0; }
+  .bar { height:10px; border-radius:999px; background:#0f1a33; overflow:hidden; }
+  .bar > span { display:block; height:100%; background:linear-gradient(90deg,#3b82f6,#8b5cf6); }
+  .delta-up { color:#34d399; }
+  .delta-down { color:#f87171; }
+  .muted { color:#93a4c2; }
+  .h-card { background:linear-gradient(135deg, rgba(30,58,138,.35), rgba(15,23,42,.85));
+    border:1px solid #253457; border-radius:16px; padding:16px; }
+  .hero { padding: 30px 28px; border-radius:22px; background:
+    linear-gradient(135deg, rgba(59,130,246,.25), rgba(168,85,247,.2) 55%, rgba(16,185,129,.18));
+    border:1px solid #2a3a60; }
+  .hero h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.02em; }
+  .hero .sub { color:#cbd5e1; margin-top:6px; }
+  .brand-logo { width:42px; height:42px; border-radius:12px; background:#fff; color:#0b1220; display:grid; place-items:center; font-weight:800; font-size:16px; letter-spacing:-.02em; }
+  .sticky-nav { position:sticky; top:0; z-index: 20; backdrop-filter: blur(18px); background: rgba(6,9,19,.75); border-bottom:1px solid #1f2a44; }
+  .sticky-nav a { color:#cbd5e1; font-size:13px; padding:12px 14px; display:inline-block; }
+  .sticky-nav a:hover { color:white; }
+  .matrix td, .matrix th { padding:8px 10px; text-align:center; border:1px solid #1f2a44; font-size:12px; }
+  .matrix th { background:#0f1a33; }
+  .heat-0 { background:#0c1428; }
+  .heat-1 { background:#17305a; }
+  .heat-2 { background:#1e4785; }
+  .heat-3 { background:#2563eb; color:white; }
+  .heat-4 { background:#3b82f6; color:white; font-weight:700; }
+  .heat-5 { background:#60a5fa; color:#0b1220; font-weight:700; }
+
+  .flow-tile {
+    background: linear-gradient(135deg, rgba(30,58,138,.45), rgba(15,23,42,.9));
+    border:1px solid #253457; border-radius:14px; padding:14px 16px; min-width:140px;
+    position:relative;
+  }
+  .flow-tile .label { font-size:10px; color:#93a4c2; text-transform:uppercase; letter-spacing:.08em; }
+  .flow-tile .num { font-size: 22px; font-weight:700; line-height:1.1; margin-top:6px; }
+  .flow-tile .sub { font-size:11px; color:#93a4c2; margin-top:4px; }
+
+  .stage { display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:14px;
+    background:linear-gradient(90deg, rgba(59,130,246,.18), rgba(15,23,42,.4));
+    border:1px solid #253457; }
+  .stage .name { font-weight:600; font-size:14px; min-width:170px; }
+  .stage .n { font-size:18px; font-weight:700; min-width:90px; }
+  .stage .pct { font-size:11px; color:#93a4c2; min-width:90px; }
+  .stage-bar { flex:1; height:14px; background:#0f1a33; border-radius:999px; overflow:hidden; }
+  .stage-bar > span { display:block; height:100%; background:linear-gradient(90deg,#3b82f6,#8b5cf6); }
+  .drop { font-size:11px; color:#f87171; font-weight:600; }
+
+  .rec { background:linear-gradient(135deg, rgba(30,58,138,.25), rgba(15,23,42,.85));
+    border:1px solid #253457; border-radius:14px; padding:16px 18px; }
+  .rec .num { font-size:13px; color:#93a4c2; font-weight:700; }
+  .rec .title { font-size:16px; font-weight:700; margin-top:4px; line-height:1.3; }
+  .rec .body { font-size:13.5px; color:#cbd5e1; margin-top:8px; line-height:1.55; }
+  .rec .tag { display:inline-block; font-size:10px; padding:2px 8px; border-radius:999px;
+    background:#0f1a33; border:1px solid #2a3a60; color:#cbd5e1; text-transform:uppercase; letter-spacing:.06em; }
+</style>
+</head>
+<body>
+
+<nav class="sticky-nav">
+  <div class="max-w-[1280px] mx-auto px-6 flex items-center gap-2 flex-wrap">
+    <div class="flex items-center gap-3 py-3 mr-4">
+      <div class="brand-logo">CK</div>
+      <div>
+        <div class="text-sm font-semibold">Comfort Keepers Memphis</div>
+        <div class="text-[11px] muted">May 2026 Performance Review</div>
+      </div>
+    </div>
+    <a href="#leads">Leads</a>
+    <a href="#ppc">PPC</a>
+    <a href="#callrail">Call Rail</a>
+    <a href="#funnel">Funnel</a>
+    <a href="#summary">Summary</a>
+    <span class="ml-auto pill" id="period-pill">May 1 – May 13, 2026 (MTD)</span>
+  </div>
+</nav>
+
+<main class="max-w-[1280px] mx-auto px-6 pb-16">
+
+<div class="hero mt-6">
+  <div class="flex items-start justify-between flex-wrap gap-4">
+    <div class="max-w-[640px]">
+      <h1>May 2026 Marketing Performance</h1>
+      <div class="sub">Month-to-date: paid spend, organic flow, and 195 inbound calls converging into the qualified pipeline.</div>
+    </div>
+    <div class="flex flex-col gap-2 items-end">
+      <span class="pill pill-good" id="hero-cpl">$8.50 / qualified lead</span>
+      <span class="text-[11px] muted">Blended cost per qualified lead (ad spend / qualified leads)</span>
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-stretch gap-2 flex-wrap" id="funnel-flow"></div>
+
+  <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div class="h-card">
+      <div class="text-[11px] muted uppercase tracking-wider">Headline</div>
+      <div class="text-base font-semibold mt-1">CPA cut nearly in half vs April</div>
+      <div class="text-sm muted mt-1">$35.79 cost/conv. vs $64.14 prior period — Google Ads is operating ~44% more efficiently with 9% more conversions.</div>
+    </div>
+    <div class="h-card">
+      <div class="text-[11px] muted uppercase tracking-wider">Pipeline pace</div>
+      <div class="text-base font-semibold mt-1">101 qualified leads in 13 days</div>
+      <div class="text-sm muted mt-1">On pace for ~240 qualified leads by month-end — well above April's full-month run rate.</div>
+    </div>
+    <div class="h-card">
+      <div class="text-[11px] muted uppercase tracking-wider">Phone-first market</div>
+      <div class="text-base font-semibold mt-1">79% of leads dial in</div>
+      <div class="text-sm muted mt-1">Calls remain the dominant intake. Staffing the 9 a.m.–4 p.m. window is the single biggest conversion lever.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. LEADS -->
+<div class="section-h" id="leads">
+  <div class="n">1</div><h2>Qualified Leads — May (MTD)</h2><span class="tag">101 prospects matched to a real service or recruitment opportunity</span>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="kpi"><div class="label">Total Qualified Leads</div><div class="num">101</div><div class="sub">May 1 – May 13</div></div>
+  <div class="kpi"><div class="label">Service-intent</div><div class="num" style="color:#86efac">91</div><div class="sub">90% of pipeline</div></div>
+  <div class="kpi"><div class="label">Recruitment-intent</div><div class="num" style="color:#f0abfc">10</div><div class="sub">Caregiver pipeline</div></div>
+  <div class="kpi"><div class="label">Ad-sourced</div><div class="num" style="color:#93c5fd">89</div><div class="sub">88% — paid + GMB-tracked</div></div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+  <div class="card p-5 lg:col-span-2">
+    <h3 class="font-semibold mb-1">Daily qualified-lead flow</h3>
+    <p class="text-sm muted mb-3">When the pipeline filled up across May. May 4 was the biggest single day (21 leads).</p>
+    <div style="height:240px"><canvas id="leads-daily"></canvas></div>
+  </div>
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Service vs Recruitment</h3>
+    <p class="text-sm muted mb-3">Service demand dominating — 9× recruitment volume.</p>
+    <div style="height:200px"><canvas id="leads-intent"></canvas></div>
+    <div class="text-xs muted mt-3 space-y-1">
+      <div><span class="inline-block w-2 h-2 rounded-full" style="background:#3b82f6"></span> Service: 91 leads · revenue-bearing inquiries</div>
+      <div><span class="inline-block w-2 h-2 rounded-full" style="background:#a855f7"></span> Recruitment: 10 leads · caregiver applicants</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Where qualified leads came from</h3>
+    <p class="text-sm muted mb-3">Source × lead-type. Tells you which channel produced the actual conversation.</p>
+    <table class="t mt-2">
+      <thead><tr><th>Source</th><th class="text-right">Total</th><th class="text-right">Call</th><th class="text-right">Web Chat</th><th class="text-right">Form</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip chip-ppc">Ads</span></td><td class="text-right font-semibold">89</td><td class="text-right">79</td><td class="text-right">6</td><td class="text-right">4</td></tr>
+        <tr><td><span class="chip chip-seo">Website</span></td><td class="text-right font-semibold">12</td><td class="text-right">1</td><td class="text-right">11</td><td class="text-right">0</td></tr>
+        <tr><td><strong>Total</strong></td><td class="text-right font-semibold">101</td><td class="text-right">80</td><td class="text-right">17</td><td class="text-right">4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Lead-type mix</h3>
+    <p class="text-sm muted mb-3">Phone is still the workhorse — 79% of qualified leads picked up the phone.</p>
+    <div style="height:240px"><canvas id="leads-type"></canvas></div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Campaign attribution</h3>
+    <p class="text-sm muted mb-3">Which campaign type each qualified lead clicked through.</p>
+    <table class="t">
+      <thead><tr><th>Campaign Type</th><th class="text-right">Leads</th><th class="text-right">Share</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip chip-seo">GMB-Organic</span></td><td class="text-right font-semibold">70</td><td class="text-right">69.3%</td></tr>
+        <tr><td><span class="chip chip-ppc">PPC-Search</span></td><td class="text-right font-semibold">21</td><td class="text-right">20.8%</td></tr>
+        <tr><td><span class="muted">Unclassified</span></td><td class="text-right font-semibold">10</td><td class="text-right">9.9%</td></tr>
+      </tbody>
+    </table>
+    <div class="text-xs muted mt-3">GMB / organic discovery is responsible for ~7 out of every 10 qualified leads — your free channel is doing the heavy lifting.</div>
+  </div>
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Recent qualified leads (latest 15)</h3>
+    <p class="text-sm muted mb-3">Most recent names in the pipeline.</p>
+    <div class="overflow-x-auto" style="max-height:280px; overflow-y:auto">
+      <table class="t">
+        <thead><tr><th>Date</th><th>Name</th><th>Type</th><th>Intent</th></tr></thead>
+        <tbody id="leads-log"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 2. PPC -->
+<div class="section-h" id="ppc">
+  <div class="n">2</div><h2>PPC Campaign Performance</h2><span class="tag">Google Ads — May 1–13 (MTD)</span>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="kpi"><div class="label">Ad Spend</div><div class="num">$858.97</div><div class="sub delta-up">▼ 39% vs April ($1,411)</div></div>
+  <div class="kpi"><div class="label">Conversions</div><div class="num" style="color:#86efac">24</div><div class="sub delta-up">▲ 9% vs April (22)</div></div>
+  <div class="kpi"><div class="label">Cost / Conversion</div><div class="num" style="color:#86efac">$35.79</div><div class="sub delta-up">▼ 44% vs April ($64.14)</div></div>
+  <div class="kpi"><div class="label">CTR (account)</div><div class="num">5.35%</div><div class="sub delta-up">▲ 127% vs April (2.36%)</div></div>
+</div>
+
+<div class="card mt-4 p-5" style="background:linear-gradient(135deg, rgba(59,130,246,.10), rgba(16,185,129,.08)); border:1px solid #14532d;">
+  <div class="flex items-start gap-4 flex-wrap">
+    <div style="width:54px;height:54px;border-radius:14px;background:rgba(16,185,129,.18);display:grid;place-items:center;font-size:24px;flex-shrink:0;">💡</div>
+    <div class="flex-1 min-w-[260px]">
+      <div class="text-xs uppercase tracking-wider" style="color:#34d399">Headline insight</div>
+      <h3 class="text-xl font-bold mt-1">More conversions on 39% less spend — efficiency leap.</h3>
+      <p class="text-sm muted mt-2">May is delivering 24 conversions at $35.79 each vs April's 22 at $64.14. The full credit goes to <strong>PMax</strong> (10 conv, $19/CPA) and the now-paused <strong>Brand</strong> campaign (8 conv, $14.69 CPA). The big spender — non-brand Search — is producing only 6 conversions at $91.50 each.</p>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-4 mt-4">
+  <div class="card p-5 lg:col-span-3">
+    <h3 class="font-semibold mb-2">Per-campaign comparison</h3>
+    <p class="text-sm muted mb-3">Brand vs PMax vs non-brand search — sorted by CPA (lowest = most efficient).</p>
+    <div class="overflow-x-auto">
+      <table class="t">
+        <thead>
+          <tr>
+            <th>Campaign</th>
+            <th class="text-right">Spend</th>
+            <th class="text-right">Impr.</th>
+            <th class="text-right">Clicks</th>
+            <th class="text-right">CTR</th>
+            <th class="text-right">Conv.</th>
+            <th class="text-right">CPA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="font-semibold">CK – Brand – Memphis</div><div class="text-[11px] muted">Search · Paused mid-month</div></td>
+            <td class="text-right">$117.49</td>
+            <td class="text-right">135</td>
+            <td class="text-right">39</td>
+            <td class="text-right">28.89%</td>
+            <td class="text-right font-semibold">8</td>
+            <td class="text-right" style="color:#34d399">$14.69</td>
+          </tr>
+          <tr>
+            <td><div class="font-semibold">CK_Memphis_Pmax_April</div><div class="text-[11px] muted">Performance Max · Budget-limited</div></td>
+            <td class="text-right">$192.45</td>
+            <td class="text-right">2,257</td>
+            <td class="text-right">81</td>
+            <td class="text-right">5.94%</td>
+            <td class="text-right font-semibold">10</td>
+            <td class="text-right" style="color:#34d399">$19.24</td>
+          </tr>
+          <tr>
+            <td><div class="font-semibold">CK_Search_Memphis_Mar_2026</div><div class="text-[11px] muted">Search · Maximize-clicks bid strategy</div></td>
+            <td class="text-right">$549.03</td>
+            <td class="text-right">13,448</td>
+            <td class="text-right">674</td>
+            <td class="text-right">5.01%</td>
+            <td class="text-right font-semibold">6</td>
+            <td class="text-right" style="color:#fbbf24">$91.50</td>
+          </tr>
+          <tr style="background:#0f1a33"><td><strong>Total: Account</strong></td><td class="text-right"><strong>$858.97</strong></td><td class="text-right"><strong>15,840</strong></td><td class="text-right"><strong>794</strong></td><td class="text-right"><strong>5.35%</strong></td><td class="text-right"><strong>24</strong></td><td class="text-right"><strong>$35.79</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card p-5 lg:col-span-2">
+    <h3 class="font-semibold mb-2">Spend vs conversions</h3>
+    <p class="text-sm muted mb-3">Where the money went (blue) vs where conversions actually happened (green).</p>
+    <div style="height:280px"><canvas id="ppc-allocation"></canvas></div>
+  </div>
+</div>
+
+<div class="card p-5 mt-4">
+  <h3 class="font-semibold mb-2">Weekly performance trajectory</h3>
+  <p class="text-sm muted mb-3">Impressions and clicks scaling week over week — but CPA is climbing as the non-brand search campaign consumes more share.</p>
+  <div style="height:240px"><canvas id="ppc-weekly"></canvas></div>
+  <div class="overflow-x-auto mt-4">
+    <table class="t">
+      <thead><tr><th>Week</th><th class="text-right">Impr.</th><th class="text-right">Clicks</th><th class="text-right">CTR</th><th class="text-right">CPC</th><th class="text-right">Conv.</th><th class="text-right">CPA</th><th class="text-right">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Week 1</td><td class="text-right">4,622</td><td class="text-right">101</td><td class="text-right">2.19%</td><td class="text-right">$0.95</td><td class="text-right">0</td><td class="text-right">—</td><td class="text-right">$95.00</td></tr>
+        <tr><td>Week 2</td><td class="text-right">6,061</td><td class="text-right">125</td><td class="text-right">2.70%</td><td class="text-right">$2.48</td><td class="text-right">6</td><td class="text-right">$51.50</td><td class="text-right">$309.00</td></tr>
+        <tr><td>Week 3</td><td class="text-right">11,221</td><td class="text-right">244</td><td class="text-right">5.28%</td><td class="text-right">$1.27</td><td class="text-right">6</td><td class="text-right">$52.83</td><td class="text-right">$317.00</td></tr>
+        <tr><td>Week 4</td><td class="text-right">10,444</td><td class="text-right">318</td><td class="text-right">6.88%</td><td class="text-right">$1.49</td><td class="text-right">5</td><td class="text-right">$96.40</td><td class="text-right">$482.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 3. CALL RAIL -->
+<div class="section-h" id="callrail">
+  <div class="n">3</div><h2>Inbound Call Intelligence</h2><span class="tag">CallRail — every call to every tracking line, May 1–12</span>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="kpi"><div class="label">Total Inbound Calls</div><div class="num">195</div><div class="sub">across 6 tracking lines</div></div>
+  <div class="kpi"><div class="label">Answered Rate</div><div class="num" style="color:#86efac">92.3%</div><div class="sub">180 answered · 9 abandoned · 6 voicemail</div></div>
+  <div class="kpi"><div class="label">First-time Callers</div><div class="num" style="color:#93c5fd">73</div><div class="sub">37% new prospects</div></div>
+  <div class="kpi"><div class="label">Total Talk Time</div><div class="num">9.1 hrs</div><div class="sub">avg 2:47 per call</div></div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+  <div class="card p-5 lg:col-span-2">
+    <h3 class="font-semibold mb-1">Daily call volume</h3>
+    <p class="text-sm muted mb-3">Stacked by status. Green = answered, amber = voicemail, red = abandoned.</p>
+    <div style="height:280px"><canvas id="cr-daily"></canvas></div>
+  </div>
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">By day of week</h3>
+    <p class="text-sm muted mb-3">Mondays and Tuesdays carry the load. Weekends are quiet.</p>
+    <div style="height:280px"><canvas id="cr-dow"></canvas></div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-4 mt-4">
+  <div class="card p-5 lg:col-span-3">
+    <h3 class="font-semibold mb-1">Day × Hour staffing heatmap (CDT)</h3>
+    <p class="text-sm muted mb-3">Where the phones light up. Plan caregiver-coordinator coverage around the bright squares.</p>
+    <div class="overflow-x-auto"><table class="matrix" id="cr-heatmap"></table></div>
+    <div class="text-xs muted mt-3">Color scale: <span class="heat-0 px-2 py-0.5 rounded">0</span> <span class="heat-1 px-2 py-0.5 rounded">1–3</span> <span class="heat-2 px-2 py-0.5 rounded">4–7</span> <span class="heat-3 px-2 py-0.5 rounded">8–11</span> <span class="heat-4 px-2 py-0.5 rounded">12+</span> calls/hour</div>
+  </div>
+  <div class="card p-5 lg:col-span-2">
+    <h3 class="font-semibold mb-1">Call duration profile</h3>
+    <p class="text-sm muted mb-3">Sub-30s spike = IVR/no-answer. 2–5 min = real conversations.</p>
+    <div style="height:280px"><canvas id="cr-duration"></canvas></div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Tracking lines — what marketing rang the phone</h3>
+    <p class="text-sm muted mb-3">Each line proves which marketing asset produced the call.</p>
+    <table class="t">
+      <thead><tr><th>Line</th><th>Phone</th><th class="text-right">Calls</th><th class="text-right">Share</th></tr></thead>
+      <tbody>
+        <tr><td>SEM – Memphis Website</td><td class="muted">901-207-8209</td><td class="text-right font-semibold">144</td><td class="text-right">73.8%</td></tr>
+        <tr><td>CK_Memphis</td><td class="muted">901-479-1408</td><td class="text-right font-semibold">40</td><td class="text-right">20.5%</td></tr>
+        <tr><td>PPC – Covington</td><td class="muted">901-910-1635</td><td class="text-right">6</td><td class="text-right">3.1%</td></tr>
+        <tr><td>SEO – Covington</td><td class="muted">901-910-1636</td><td class="text-right">3</td><td class="text-right">1.5%</td></tr>
+        <tr><td>Print – Memphis</td><td class="muted">901-563-2142</td><td class="text-right">1</td><td class="text-right">0.5%</td></tr>
+        <tr><td>Memphis TV Ads</td><td class="muted">901-499-3719</td><td class="text-right">1</td><td class="text-right">0.5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card p-5">
+    <h3 class="font-semibold mb-1">Caller geography</h3>
+    <p class="text-sm muted mb-3"><strong>80.5%</strong> of inbound calls dial in from local Memphis-metro area codes — strong service-area concentration.</p>
+    <div class="grid grid-cols-2 gap-3 mb-3">
+      <div class="h-card text-center"><div class="text-3xl font-bold" style="color:#10b981">157</div><div class="text-xs muted">Local calls (901, 662, 870, 731)</div></div>
+      <div class="h-card text-center"><div class="text-3xl font-bold" style="color:#3b82f6">38</div><div class="text-xs muted">Out-of-area / referral calls</div></div>
+    </div>
+    <table class="t">
+      <thead><tr><th>Area Code</th><th class="text-right">Calls</th></tr></thead>
+      <tbody>
+        <tr><td>901 (Memphis)</td><td class="text-right">149</td></tr>
+        <tr><td>662 (N. Mississippi)</td><td class="text-right">7</td></tr>
+        <tr><td>470 (Atlanta GA)</td><td class="text-right">4</td></tr>
+        <tr><td>916 (Sacramento CA)</td><td class="text-right">3</td></tr>
+        <tr><td>229 (S. Georgia)</td><td class="text-right">3</td></tr>
+        <tr><td>424 (Los Angeles CA)</td><td class="text-right">3</td></tr>
+        <tr><td>316 (Wichita KS)</td><td class="text-right">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 4. FUNNEL -->
+<div class="section-h" id="funnel">
+  <div class="n">4</div><h2>Funnel &amp; Conversion Path</h2><span class="tag">From spend to qualified lead — where the gaps are</span>
+</div>
+
+<div class="card p-5">
+  <h3 class="font-semibold mb-3">May funnel — every stage (MTD)</h3>
+  <div class="space-y-2">
+    <div class="stage">
+      <div class="name">Impressions</div>
+      <div class="n">15,840</div>
+      <div class="pct">100%</div>
+      <div class="stage-bar"><span style="width:100%"></span></div>
+    </div>
+    <div class="stage">
+      <div class="name">Paid Clicks</div>
+      <div class="n">794</div>
+      <div class="pct">5.0% CTR</div>
+      <div class="stage-bar"><span style="width:5%"></span></div>
+      <div class="drop">–95% drop</div>
+    </div>
+    <div class="stage">
+      <div class="name">Inbound Calls (CallRail)</div>
+      <div class="n">195</div>
+      <div class="pct">24.6% of clicks</div>
+      <div class="stage-bar"><span style="width:24%"></span></div>
+      <div class="drop">–75% drop</div>
+    </div>
+    <div class="stage">
+      <div class="name">Answered Calls</div>
+      <div class="n">180</div>
+      <div class="pct">92.3% pickup</div>
+      <div class="stage-bar"><span style="width:92%"></span></div>
+      <div class="drop">–8% drop</div>
+    </div>
+    <div class="stage">
+      <div class="name">Qualified Leads</div>
+      <div class="n">101</div>
+      <div class="pct">51.8% of calls</div>
+      <div class="stage-bar"><span style="width:52%"></span></div>
+      <div class="drop">–44% drop</div>
+    </div>
+    <div class="stage">
+      <div class="name">Service-intent Leads</div>
+      <div class="n">91</div>
+      <div class="pct">90.1% of qualified</div>
+      <div class="stage-bar"><span style="width:90%"></span></div>
+      <div class="drop">–10% drop</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+  <div class="card p-5" style="background:linear-gradient(135deg, rgba(245,158,11,.10), rgba(239,68,68,.10)); border:1px solid #7c2d12;">
+    <div class="flex items-start gap-3">
+      <div style="width:46px;height:46px;border-radius:12px;background:rgba(245,158,11,.18);display:grid;place-items:center;font-size:22px;flex-shrink:0;">⚠️</div>
+      <div>
+        <div class="text-xs uppercase tracking-wider" style="color:#fbbf24">Recoverable call leak</div>
+        <h3 class="text-lg font-bold mt-1">15 calls hit voicemail or abandoned</h3>
+        <p class="text-sm muted mt-2">9 abandoned and 6 voicemails out of 195 inbound. At a ~50% qualification rate, that's roughly 7–8 lost service inquiries this month. Most leaks cluster around the 9–11 a.m. and 4 p.m. windows — coordinator coverage gaps.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card p-5" style="background:linear-gradient(135deg, rgba(59,130,246,.10), rgba(168,85,247,.08)); border:1px solid #312e81;">
+    <div class="flex items-start gap-3">
+      <div style="width:46px;height:46px;border-radius:12px;background:rgba(59,130,246,.18);display:grid;place-items:center;font-size:22px;flex-shrink:0;">📡</div>
+      <div>
+        <div class="text-xs uppercase tracking-wider" style="color:#93c5fd">Tracking opportunity</div>
+        <h3 class="text-lg font-bold mt-1">10 leads with no campaign attribution</h3>
+        <p class="text-sm muted mt-2">10 of 101 qualified leads have a blank Campaign Type — about 1 in 10. Tagging these at intake (or via the IVR menu choice) would close the attribution gap and let you defend the budget allocation more confidently.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. SUMMARY -->
+<div class="section-h" id="summary">
+  <div class="n">5</div><h2>Executive Summary &amp; Recommendations</h2><span class="tag">For Brad — what to do next</span>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+  <div class="rec">
+    <div class="num">01</div>
+    <div class="title">Shift more budget into PMax — it's your cheapest service-CPA</div>
+    <div class="body">PMax delivered 10 conversions at <strong>$19.24 CPA</strong> on just $192 of spend, while non-brand Search burned $549 for 6 conversions at $91.50 each. Reallocating ~$200/mo from Search → PMax should add 3–5 conversions/month with no extra budget.</div>
+    <div class="tag mt-3">PPC · Reallocation</div>
+  </div>
+  <div class="rec">
+    <div class="num">02</div>
+    <div class="title">Reactivate (or replace) the Brand campaign</div>
+    <div class="body">Brand search drove <strong>$14.69 CPA</strong> — the lowest of any campaign — before being paused. If pausing was intentional (cost control), consider a $5–10/day Brand line just to defend against competitor bidding on the "Comfort Keepers Memphis" query.</div>
+    <div class="tag mt-3">PPC · Defensive</div>
+  </div>
+  <div class="rec">
+    <div class="num">03</div>
+    <div class="title">Staff the 9 a.m.–4 p.m. call window tighter</div>
+    <div class="body">Heatmap shows the 10–11 a.m. and 3–4 p.m. blocks consistently producing 6–11 calls/hour. The 15 missed calls (voicemail + abandoned) cluster here. One additional coordinator pickup-capable seat during those hours would likely recover ~3–4 qualified service leads/month.</div>
+    <div class="tag mt-3">Operations · Capacity</div>
+  </div>
+  <div class="rec">
+    <div class="num">04</div>
+    <div class="title">Lean into GMB — it's producing 7 of every 10 qualified leads</div>
+    <div class="body">70 of 101 qualified leads (69%) traced back to <strong>GMB-Organic</strong>. Continue weekly GMB posts, photos, and Q&amp;A updates. A monthly GMB optimization sprint (review responses, service-area refinements, posting cadence) is the highest-ROI tactic in the mix.</div>
+    <div class="tag mt-3">SEO · Local</div>
+  </div>
+  <div class="rec">
+    <div class="num">05</div>
+    <div class="title">Capture campaign attribution at intake (10% blind today)</div>
+    <div class="body">10 qualified leads landed without a Campaign Type. Add a single CRM/intake question — "How did you hear about us?" with picklist (Google Search, Google Maps, Referral, Other) — and you'll close the gap in 30 days. Improves PPC ROI defensibility and shows where organic actually lands.</div>
+    <div class="tag mt-3">Tracking · Intake</div>
+  </div>
+  <div class="rec">
+    <div class="num">06</div>
+    <div class="title">Recruitment pipeline is light — 10 leads MTD</div>
+    <div class="body">If caregiver staffing is the bottleneck, recruitment leads at 10/month is below where it needs to be. Consider a dedicated Indeed/Meta job-ad spend ($150–300/mo) and add a "Now Hiring" GMB post weekly. Three of the 10 May recruitment leads came via web chat — the chat widget is already pre-qualifying applicants.</div>
+    <div class="tag mt-3">Recruitment · Growth</div>
+  </div>
+</div>
+
+<footer class="text-center text-xs muted pt-8 pb-2">Generated 2026-05-13 · Data sources: Leads-May, callRail-May, callRail-May 2, Google Ads-May</footer>
+
+</main>
+
+<script>
+(function() {
+  Chart.defaults.color = '#cbd5e1';
+  Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif';
+  Chart.defaults.font.size = 11;
+
+  const DATA = {
+    leadsByDay: {"2026-05-01":16,"2026-05-02":9,"2026-05-03":3,"2026-05-04":21,"2026-05-05":9,"2026-05-06":8,"2026-05-07":4,"2026-05-08":5,"2026-05-09":5,"2026-05-11":9,"2026-05-12":10,"2026-05-13":2},
+    callsByDay: {"2026-05-01":{"Answered Call":21,"Abandoned Call":3},"2026-05-02":{"Answered Call":7,"Abandoned Call":1,"Voicemail with Transcript":1},"2026-05-03":{"Answered Call":4,"Voicemail with Transcript":1},"2026-05-04":{"Answered Call":41,"Voicemail with Transcript":3,"Abandoned Call":2},"2026-05-05":{"Answered Call":41,"Abandoned Call":3},"2026-05-06":{"Answered Call":31},"2026-05-07":{"Answered Call":15,"Voicemail with Transcript":1},"2026-05-08":{"Answered Call":7},"2026-05-10":{"Answered Call":2},"2026-05-11":{"Answered Call":5},"2026-05-12":{"Answered Call":6}},
+    heatmap: {"Mon":{"8":1,"9":8,"10":11,"11":7,"12":3,"13":3,"14":2,"15":1,"16":7,"17":3,"19":1,"20":1,"21":3},"Tue":{"1":2,"2":1,"7":1,"8":3,"9":2,"10":8,"11":6,"12":9,"13":4,"14":2,"15":6,"16":4,"18":1,"22":1},"Wed":{"8":2,"9":1,"10":5,"11":7,"12":4,"13":4,"14":2,"15":1,"16":2,"18":2,"19":1},"Thu":{"8":1,"10":1,"11":2,"13":3,"14":2,"15":1,"16":6},"Fri":{"7":1,"9":2,"10":4,"11":5,"12":3,"13":1,"14":2,"15":7,"16":5,"17":1},"Sat":{"10":3,"11":2,"12":1,"13":2,"16":1},"Sun":{"9":1,"10":1,"13":1,"14":1,"17":2,"19":1}},
+    durations: {"<30s":29,"30-60s":27,"1-2min":46,"2-5min":65,"5-10min":18,"10min+":10},
+    recentLeads: [{"date":"2026-05-13","name":"Rita Sitzes","type":"Form","intent":"Service"},{"date":"2026-05-13","name":"John Ringley","type":"Web Chat","intent":"Service"},{"date":"2026-05-12","name":"Sims Crislyn","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Newton Bruce","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Edie Campbell","type":"Web Chat","intent":"Service"},{"date":"2026-05-12","name":"Stewart Thomas","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Memphis Jewish","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Bolton Kelly","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Bronz Constr","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Samuel Asch","type":"Call","intent":"Service"},{"date":"2026-05-12","name":"Black John","type":"Call","intent":"Service"},{"date":"2026-05-11","name":"Wireless Caller","type":"Call","intent":"Service"},{"date":"2026-05-11","name":"Jori Clark","type":"Web Chat","intent":"Recruitment"},{"date":"2026-05-11","name":"Lena mcBride","type":"Web Chat","intent":"Service"},{"date":"2026-05-11","name":"Chuck Lindley","type":"Form","intent":"Service"}]
+  };
+
+  // FUNNEL FLOW TILES
+  const flow = document.getElementById('funnel-flow');
+  const stages = [
+    {label:'Ad spend', value:'$858.97', sub:'15,840 impressions'},
+    {label:'Clicks', value:'794', sub:'CTR 5.35%'},
+    {label:'Inbound calls', value:'195', sub:'92.3% answered'},
+    {label:'Qualified leads', value:'101', sub:'Service 91 · Recruit 10'},
+    {label:'Service-intent', value:'91', sub:'Real revenue opportunities'},
+  ];
+  stages.forEach((s,i) => {
+    const tile = document.createElement('div');
+    tile.className = 'flow-tile flex-1 min-w-[160px]';
+    tile.innerHTML = `<div class="label">${s.label}</div><div class="num">${s.value}</div><div class="sub">${s.sub}</div>`;
+    flow.appendChild(tile);
+    if (i < stages.length-1) {
+      const arr = document.createElement('div');
+      arr.className = 'flow-arrow self-center';
+      arr.style.cssText = 'color:#475569;font-size:18px;font-weight:700;align-self:center;';
+      arr.textContent = '→';
+      flow.appendChild(arr);
+    }
+  });
+
+  // RECENT LEADS LOG
+  const log = document.getElementById('leads-log');
+  DATA.recentLeads.forEach(l => {
+    const tr = document.createElement('tr');
+    const intentChip = l.intent.toLowerCase().includes('service') ? 'chip-service' : 'chip-recruit';
+    tr.innerHTML = `<td class="muted">${l.date.slice(5)}</td><td class="font-medium">${l.name}</td><td>${l.type}</td><td><span class="chip ${intentChip}">${l.intent}</span></td>`;
+    log.appendChild(tr);
+  });
+
+  // CHART: Leads daily
+  const days = Object.keys(DATA.leadsByDay);
+  new Chart(document.getElementById('leads-daily'),{
+    type:'bar',
+    data:{labels:days.map(d=>d.slice(5)),datasets:[{label:'Qualified leads',data:days.map(d=>DATA.leadsByDay[d]),backgroundColor:'#3b82f6',borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#1f2a44'}},x:{grid:{display:false}}}}
+  });
+
+  // CHART: Service vs Recruit (doughnut)
+  new Chart(document.getElementById('leads-intent'),{
+    type:'doughnut',
+    data:{labels:['Service','Recruitment'],datasets:[{data:[91,10],backgroundColor:['#3b82f6','#a855f7'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}
+  });
+
+  // CHART: Lead type
+  new Chart(document.getElementById('leads-type'),{
+    type:'bar',
+    data:{labels:['Call','Web Chat','Form'],datasets:[{data:[80,17,4],backgroundColor:['#10b981','#3b82f6','#f472b6'],borderRadius:8}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'#1f2a44'}},y:{grid:{display:false}}}}
+  });
+
+  // CHART: PPC allocation (spend bar + conv dot)
+  new Chart(document.getElementById('ppc-allocation'),{
+    type:'bar',
+    data:{
+      labels:['Brand','PMax','Non-brand Search'],
+      datasets:[
+        {label:'Spend ($)',data:[117.49,192.45,549.03],backgroundColor:'#3b82f6',borderRadius:6,yAxisID:'y'},
+        {label:'Conversions',data:[8,10,6],type:'line',borderColor:'#34d399',backgroundColor:'#34d399',pointRadius:8,pointHoverRadius:10,showLine:false,yAxisID:'y1'}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,position:'left',title:{display:true,text:'Spend ($)'},grid:{color:'#1f2a44'}},y1:{beginAtZero:true,position:'right',title:{display:true,text:'Conversions'},grid:{display:false}},x:{grid:{display:false}}}}
+  });
+
+  // CHART: PPC weekly
+  new Chart(document.getElementById('ppc-weekly'),{
+    type:'line',
+    data:{
+      labels:['Week 1','Week 2','Week 3','Week 4'],
+      datasets:[
+        {label:'Impressions',data:[4622,6061,11221,10444],borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.15)',fill:true,tension:.35,yAxisID:'y'},
+        {label:'Clicks',data:[101,125,244,318],borderColor:'#34d399',backgroundColor:'rgba(52,211,153,.10)',fill:true,tension:.35,yAxisID:'y1'},
+        {label:'Cost ($)',data:[95,309,317,482],borderColor:'#f472b6',backgroundColor:'transparent',tension:.35,yAxisID:'y1'}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,position:'left',title:{display:true,text:'Impressions'},grid:{color:'#1f2a44'}},y1:{beginAtZero:true,position:'right',title:{display:true,text:'Clicks / Cost'},grid:{display:false}},x:{grid:{display:false}}}}
+  });
+
+  // CHART: CallRail daily stacked
+  const crDays = Object.keys(DATA.callsByDay).sort();
+  const ans = crDays.map(d => DATA.callsByDay[d]['Answered Call']||0);
+  const vm = crDays.map(d => DATA.callsByDay[d]['Voicemail with Transcript']||0);
+  const ab = crDays.map(d => DATA.callsByDay[d]['Abandoned Call']||0);
+  new Chart(document.getElementById('cr-daily'),{
+    type:'bar',
+    data:{labels:crDays.map(d=>d.slice(5)),datasets:[
+      {label:'Answered',data:ans,backgroundColor:'#10b981',stack:'a'},
+      {label:'Voicemail',data:vm,backgroundColor:'#fbbf24',stack:'a'},
+      {label:'Abandoned',data:ab,backgroundColor:'#f87171',stack:'a'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,grid:{color:'#1f2a44'}}}}
+  });
+
+  // CHART: DoW
+  const dowOrder = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dowCounts = dowOrder.map(d => Object.values(DATA.heatmap[d]||{}).reduce((a,b)=>a+b,0));
+  new Chart(document.getElementById('cr-dow'),{
+    type:'bar',
+    data:{labels:dowOrder,datasets:[{data:dowCounts,backgroundColor:'#8b5cf6',borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#1f2a44'}},x:{grid:{display:false}}}}
+  });
+
+  // CHART: duration buckets
+  new Chart(document.getElementById('cr-duration'),{
+    type:'bar',
+    data:{labels:Object.keys(DATA.durations),datasets:[{data:Object.values(DATA.durations),backgroundColor:['#f87171','#fbbf24','#22d3ee','#10b981','#3b82f6','#a855f7'],borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#1f2a44'}},x:{grid:{display:false}}}}
+  });
+
+  // HEATMAP TABLE
+  const hm = document.getElementById('cr-heatmap');
+  const hours = [];
+  for (let h=7; h<=21; h++) hours.push(h);
+  let html = '<thead><tr><th></th>';
+  hours.forEach(h => html += `<th>${h}</th>`);
+  html += '</tr></thead><tbody>';
+  dowOrder.forEach(dow => {
+    html += `<tr><th>${dow}</th>`;
+    hours.forEach(h => {
+      const v = (DATA.heatmap[dow]||{})[h] || 0;
+      let cls = 'heat-0';
+      if (v>=12) cls='heat-4';
+      else if (v>=8) cls='heat-3';
+      else if (v>=4) cls='heat-2';
+      else if (v>=1) cls='heat-1';
+      html += `<td class="${cls}">${v||''}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  hm.innerHTML = html;
+})();
+</script>
+
+</body>
+</html>
